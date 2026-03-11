@@ -1,0 +1,13 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "docker build": true,
+        "docker push": true,
+        "curl": true,
+        "wrk": true,
+        "kubectl delete": true,
+        "kubectl": true,
+        "minikube": true,
+        "chmod": true,
+        "mkdir": true
+    }
+}

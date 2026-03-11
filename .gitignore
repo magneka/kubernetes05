@@ -1,0 +1,8 @@
+# Backups
+backups/
+
+# Go
+app/go.sum
+
+# macOS
+.DS_Store

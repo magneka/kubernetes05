@@ -1,0 +1,103 @@
+### Products API - HTTP Test File
+### Base URL (Minikube): http://127.0.0.1:57273
+### Run `minikube service products-api -n go-products-app --url` to get your URL
+
+@baseUrl = http://127.0.0.1:57273
+
+### ============================================
+### Health Check
+### ============================================
+
+GET {{baseUrl}}/health HTTP/1.1
+
+### ============================================
+### Create Product 1
+### ============================================
+
+POST {{baseUrl}}/products HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "Laptop",
+  "description": "High-performance laptop with 16GB RAM",
+  "price": 1299.99,
+  "quantity": 50
+}
+
+### ============================================
+### Create Product 2
+### ============================================
+
+POST {{baseUrl}}/products HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse",
+  "description": "Ergonomic wireless mouse",
+  "price": 29.99,
+  "quantity": 200
+}
+
+### ============================================
+### Create Product 3
+### ============================================
+
+POST {{baseUrl}}/products HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "USB-C Hub",
+  "description": "7-in-1 USB-C hub with HDMI",
+  "price": 49.99,
+  "quantity": 150
+}
+
+### ============================================
+### List All Products
+### ============================================
+
+GET {{baseUrl}}/products HTTP/1.1
+
+### ============================================
+### Get Product by ID
+### ============================================
+
+GET {{baseUrl}}/products/1 HTTP/1.1
+
+### ============================================
+### Update Product
+### ============================================
+
+PUT {{baseUrl}}/products/1 HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "Laptop Pro",
+  "description": "High-performance laptop with 32GB RAM",
+  "price": 1599.99,
+  "quantity": 30
+}
+
+### ============================================
+### Get Product Count
+### ============================================
+
+GET {{baseUrl}}/products/count HTTP/1.1
+
+### ============================================
+### Delete Product
+### ============================================
+
+DELETE {{baseUrl}}/products/2 HTTP/1.1
+
+### ============================================
+### Verify Count After Delete
+### ============================================
+
+GET {{baseUrl}}/products/count HTTP/1.1
+
+### ============================================
+### List All Products After Changes
+### ============================================
+
+GET {{baseUrl}}/products HTTP/1.1
