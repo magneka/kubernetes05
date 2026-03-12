@@ -67,10 +67,14 @@ func listUsers(w http.ResponseWriter, r *http.Request) {
 		respondError(w, http.StatusInternalServerError, "Failed to query users")
 		return
 	}
+	for i := range users {
+		users[i].PasswordHash = ""
+	}
 	respondJSON(w, http.StatusOK, users)
 }
 
 func createUser(w http.ResponseWriter, r *http.Request) {
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var u model.User
 	if err := json.NewDecoder(r.Body).Decode(&u); err != nil {
 		respondError(w, http.StatusBadRequest, "Invalid request body")
@@ -93,6 +97,7 @@ func createUser(w http.ResponseWriter, r *http.Request) {
 		respondError(w, http.StatusInternalServerError, "Failed to create user")
 		return
 	}
+	u.PasswordHash = ""
 	respondJSON(w, http.StatusCreated, u)
 }
 
@@ -106,10 +111,12 @@ func getUser(w http.ResponseWriter, r *http.Request, id int) {
 		respondError(w, http.StatusNotFound, "User not found")
 		return
 	}
+	u.PasswordHash = ""
 	respondJSON(w, http.StatusOK, u)
 }
 
 func updateUser(w http.ResponseWriter, r *http.Request, id int) {
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var u model.User
 	if err := json.NewDecoder(r.Body).Decode(&u); err != nil {
 		respondError(w, http.StatusBadRequest, "Invalid request body")
@@ -139,6 +146,7 @@ func updateUser(w http.ResponseWriter, r *http.Request, id int) {
 	}
 
 	u.ID = uint(id)
+	u.PasswordHash = ""
 	respondJSON(w, http.StatusOK, u)
 }
 

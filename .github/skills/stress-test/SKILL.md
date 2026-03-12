@@ -1,7 +1,7 @@
 ---
 name: stress-test
 description: 'Stress test the products-api REST endpoints using wrk. Use when: load testing, benchmarking, performance testing, stress testing the API.'
-argument-hint: 'Optional: specific endpoint to test (e.g., /products, /health) or "all" for all endpoints'
+argument-hint: 'Optional: specific resource to test (e.g., products, customers, users) or "all" for all endpoints'
 ---
 
 # Stress Test
@@ -39,6 +39,8 @@ Run load tests against the products-api using `wrk` (4 threads, 50 connections, 
    wrk -t4 -c50 -d15s <URL>/health
    ```
 
+   ### Products
+
    **List products:**
    ```bash
    wrk -t4 -c50 -d15s <URL>/products
@@ -54,9 +56,53 @@ Run load tests against the products-api using `wrk` (4 threads, 50 connections, 
    wrk -t4 -c50 -d15s <URL>/products/count
    ```
 
-   **Create products (POST)** — use the Lua script at `.github/skills/stress-test/resources/post.lua`:
+   **Create products (POST):**
    ```bash
    wrk -t4 -c50 -d15s -s .github/skills/stress-test/resources/post.lua <URL>/products
+   ```
+
+   ### Customers
+
+   **List customers:**
+   ```bash
+   wrk -t4 -c50 -d15s <URL>/customers
+   ```
+
+   **Get single customer:**
+   ```bash
+   wrk -t4 -c50 -d15s <URL>/customers/1
+   ```
+
+   **Customer count:**
+   ```bash
+   wrk -t4 -c50 -d15s <URL>/customers/count
+   ```
+
+   **Create customers (POST):**
+   ```bash
+   wrk -t4 -c50 -d15s -s .github/skills/stress-test/resources/post-customer.lua <URL>/customers
+   ```
+
+   ### Users
+
+   **List users:**
+   ```bash
+   wrk -t4 -c50 -d15s <URL>/users
+   ```
+
+   **Get single user:**
+   ```bash
+   wrk -t4 -c50 -d15s <URL>/users/1
+   ```
+
+   **User count:**
+   ```bash
+   wrk -t4 -c50 -d15s <URL>/users/count
+   ```
+
+   **Create users (POST):**
+   ```bash
+   wrk -t4 -c50 -d15s -s .github/skills/stress-test/resources/post-user.lua <URL>/users
    ```
 
 4. **Report results** in a table:
@@ -68,10 +114,21 @@ Run load tests against the products-api using `wrk` (4 threads, 50 connections, 
    | GET /products/1 | ... | ... | ... | ... |
    | GET /products/count | ... | ... | ... | ... |
    | POST /products | ... | ... | ... | ... |
+   | GET /customers | ... | ... | ... | ... |
+   | GET /customers/1 | ... | ... | ... | ... |
+   | GET /customers/count | ... | ... | ... | ... |
+   | POST /customers | ... | ... | ... | ... |
+   | GET /users | ... | ... | ... | ... |
+   | GET /users/1 | ... | ... | ... | ... |
+   | GET /users/count | ... | ... | ... | ... |
+   | POST /users | ... | ... | ... | ... |
 
 ## Notes
 
-- The `post.lua` script generates unique product names with random prices and quantities.
-- If a specific endpoint is requested, only test that endpoint.
+- Lua scripts in `.github/skills/stress-test/resources/`:
+  - `post.lua` — generates product bodies (name, description, price, quantity)
+  - `post-customer.lua` — generates customer bodies (name, email, phone, address)
+  - `post-user.lua` — generates user bodies (name, email, password_hash, enabled, retries)
+- If a specific resource is requested (e.g., "products"), only test that resource's endpoints.
 - If "all" or no argument is given, test all endpoints.
 - Always print `echo "=== <ENDPOINT> ==="` before each test for readability.

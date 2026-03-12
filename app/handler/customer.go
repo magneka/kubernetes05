@@ -71,6 +71,7 @@ func listCustomers(w http.ResponseWriter, r *http.Request) {
 }
 
 func createCustomer(w http.ResponseWriter, r *http.Request) {
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var c model.Customer
 	if err := json.NewDecoder(r.Body).Decode(&c); err != nil {
 		respondError(w, http.StatusBadRequest, "Invalid request body")
@@ -106,6 +107,7 @@ func getCustomer(w http.ResponseWriter, r *http.Request, id int) {
 }
 
 func updateCustomer(w http.ResponseWriter, r *http.Request, id int) {
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var c model.Customer
 	if err := json.NewDecoder(r.Body).Decode(&c); err != nil {
 		respondError(w, http.StatusBadRequest, "Invalid request body")

@@ -39,6 +39,9 @@ func ListCustomers() ([]model.Customer, error) {
 		}
 		customers = append(customers, c)
 	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
 	return customers, nil
 }
 

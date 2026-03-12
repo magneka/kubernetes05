@@ -39,6 +39,9 @@ func ListProducts() ([]model.Product, error) {
 		}
 		products = append(products, p)
 	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
 	return products, nil
 }
 

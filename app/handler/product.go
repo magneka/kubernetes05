@@ -71,6 +71,7 @@ func listProducts(w http.ResponseWriter, r *http.Request) {
 }
 
 func createProduct(w http.ResponseWriter, r *http.Request) {
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var p model.Product
 	if err := json.NewDecoder(r.Body).Decode(&p); err != nil {
 		respondError(w, http.StatusBadRequest, "Invalid request body")
@@ -106,6 +107,7 @@ func getProduct(w http.ResponseWriter, r *http.Request, id int) {
 }
 
 func updateProduct(w http.ResponseWriter, r *http.Request, id int) {
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
 	var p model.Product
 	if err := json.NewDecoder(r.Body).Decode(&p); err != nil {
 		respondError(w, http.StatusBadRequest, "Invalid request body")

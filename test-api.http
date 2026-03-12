@@ -2,7 +2,7 @@
 ### Base URL (Minikube): http://127.0.0.1:57273
 ### Run `minikube service products-api -n go-products-app --url` to get your URL
 
-@baseUrl = http://127.0.0.1:57273
+@baseUrl = http://127.0.0.1:58750
 
 ### ============================================
 ### Health Check
